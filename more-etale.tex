@@ -7135,6 +7135,40 @@ is equal to $\text{Tr}_{g \circ f, \mathit{flat}, n}$.
 Omitted.
 \end{proof}
 
+\begin{lemma}
+\label{lemma-independent-of-scheme-structure}
+Let $k$ be an algebraically closed field and $n \geq 1$ invertible in $k$.
+Let $X$ be a separated finite type scheme of dimension $\leq d$ over $k$.
+Let $C_1, \ldots, C_r \subset X$ be the irreducible components of
+dimension $d$, viewed as reduced closed subschemes of $X$. Then
+$$
+\text{Tr}_{p, \mathit{flat}, n} =
+\sum\nolimits_{i = 1, \ldots, r}
+m_i \text{Tr}_{p_i, \mathit{flat}, n} \circ h_i^*
+$$
+Here $p : X \to \Spec(k)$ and $p_i : C_i \to \Spec(k)$ are the
+structure morphisms, $m_i$ is the multiplicity of $C_i$ in $X$,
+and $h_i^*$ is the map of Remark \ref{remark-contravariance-shriek}
+for $h_i : C_i  \to X$.
+\end{lemma}
+
+\begin{proof}
+We may choose a dense affine open subscheme $U \subset X$.
+Then it suffices to prove the result for $U$.
+Choose a quasi-finite morphism $U \to \mathbf{A}^d_k$.
+Then $f : U \to \mathbf{A}^{d - 1}_k$ is flat over a dense open
+$V \subset \mathbf{A}^{d - 1}_k$.
+The generic fibre of $f$ has dimension $\leq 1$ and has
+irreducible components of dimension $1$ corresponding to $C_i$
+and these are geometrically irreducible by Bertini.
+Then for a smaller open $V$ we see that on all geometric fibres
+at $\overline{v} \in V$ the irreducible components of
+$X_{\overline{v}}$ of dimension $1$ are the $C_{i, \overline{v}}$.
+Additionally, each $C_{i, \overline{v}}$ occurs with
+multiplicity $m_i$ in $X_{\overline{v}}$.
+Thus the result for $\text{Tr}_f$ on stalks
+by the discussion in Example \ref{example-elucidate}. FIXME.
+\end{proof}
 
 
 
@@ -7144,19 +7178,159 @@ Omitted.
 
 
 
-\section{The trace map in the equidimensional case}
+
+
+
+
+
+
+
+
+
+\section{The trace map associated to an equidimensional relative cycle}
 \label{section-construction-equidimensional}
 
 \noindent
 Let $Y$ be a quasi-compact and quasi-separated scheme.
 Let $f : X \to Y$ be a separated morphism of finite presentation.
+Let $d \geq 0$ and $\alpha \in z_{equi}(X/Y, d)$, see
+Relative Cycles, Definition
+\ref{relative-cycles-definition-equidimensional-general}.
+In this section we will construct a trace map
+$$
+\text{Tr}_{f, \alpha, n} :
+Rf_!\mu_n^{\otimes d}[2d]
+\longrightarrow
+\mathbf{Z}/n\mathbf{Z}
+$$
+in $D(Y_\etale)$ for every integer $n$ invertible on $Y$.
+A subtlety is that this is an arrow in the derived category
+and not a map of sheaves as in the previous sections. However,
+the requirement that $\alpha$ be equidimensional is exactly
+what is needed to overcome this subtlety.
+
+\begin{lemma}
+\label{lemma-equidimensional-trace-map}
+Let $Y$ be a quasi-compact and quasi-separated scheme.
+Let $n \geq 1$ be invertible on $Y$. Let $d \geq 0$.
+Let $f : X \to Y$ be a separated morphism of finite presentation.
+Let $\alpha \in z_{equi}(X/Y, d)$. There exists a unique map
+$$
+\text{Tr}_{f, \alpha, n} :
+Rf_!\mu_n^{\otimes d}[2d]
+\longrightarrow
+\mathbf{Z}/n\mathbf{Z}
+$$
+with the following properties
+\begin{enumerate}
+\item formation of $\text{Tr}_{f, \alpha, n}$ is compatible with
+base change by morphisms $Y' \to Y$ with
+$Y'$ quasi-compact and quasi-separated,
+\item given a closed immersion $h : X' \to X$ of finite presentation
+and $\alpha' \in z_{equi}(X'/Y, d)$ such that $\alpha = h_*\alpha'$,
+we have $\text{Tr}_{f, \alpha, n} =
+\text{Tr}_{f', \alpha', n} \circ h^*$ where
+$f' = f \circ h$ and $h^*$ is the map
+of Remark \ref{remark-contravariance-shriek}, and
+\item if $\alpha = \sum m_i[Z_i/X/Y]_d$ for a finite collection
+of closed subschemes $Z_i \subset X$ flat, of finite presentation,
+and relative dimension $\leq d$ over $Y$, then we have
+$$
+\text{Tr}_{f, \alpha, n} =
+\sum m_i \text{Tr}_{f_i, \mathit{flat}, n} \circ h_i^*
+$$
+where $f_i : Z_i \to Y$ is the structure morphism and $h_i^*$
+is the map of Remark \ref{remark-contravariance-shriek}
+for the inclusion of $Z_i$ into $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $f : X \to Y$ and $\alpha$ be given. Since $\alpha$ is equidimensional,
+we can find $X'$ and $\alpha'$ as in (2) such that $f' : X' \to Y$
+has fibres of dimension $\leq d$. The requirement in (2) tells us that
+we may factor our map as a composition
+$$
+Rf_!\mu_n^{\otimes d}[2d]
+\longrightarrow
+Rf'_!\mu_n^{\otimes d}[2d]
+\longrightarrow
+R^{2d}f'_!\mu_n^{\otimes d}
+\longrightarrow
+\mathbf{Z}/n\mathbf{Z}
+$$
+It follows readily from this observation that if we can show uniqueness
+and existence of maps $\text{Tr}'_{f, \alpha, n} :
+R^{2d}f_!\mu_n^{\otimes d} \to \mathbf{Z}/n\mathbf{Z}$
+for all pairs $(f : X \to Y, \alpha)$ with $f$ of relative dimension $\leq d$
+satisfying properties (1), (2), (3), then the lemma holds.
+In the rest of the proof we only consider pairs $(f : X \to Y, \alpha)$
+where $f$ has relative dimension $\leq d$.
+
+\medskip\noindent
+The uniqueness of the maps $\text{Tr}'_{f, \alpha, n}$ may be checked
+on stalks. By (1) and Lemma \ref{} this reduces us to the case where
+$Y$ is the spectrum of an algebraically closed field. Then (3)
+specifies the map in this case.
+
+\medskip\noindent
+Suppose that $\alpha = \sum m_i[Z_i/X/Y]_d$. We want to show that
+the map specified in (3) is well defined (on cohomology sheaves!).
+To do this we may again reduce to the case where $Y = \Spec(k)$
+is the spectrum of an algebraically closed field $k$. Then
+it suffices to show: given closed subschemes $Z_i \subset X$
+of dimension $\leq d$ and $\sum m_i[Z_i]_d = 0$ as a cycle, then
+$\sum m_i \text{Tr}_{f_i, \mathit{flat}, n} \circ h_i^* = 0$.
+Let $C_1, \ldots, C_t$ be the (pairwise distinct) irreducible components of
+$\bigcup Z_i$ of dimension $d$ viewed as reduced closed
+subschemes of $X$. Write $[Z_i]_d = \sum m_{ij}[C_j]$.
+Then we have $\sum_i m_im_{ij} = 0$. By Lemma \ref{}
+we have
+$$
+\text{Tr}_{f_i, \mathit{flat}, n} =
+\sum\nolimits_j
+m_{ij} \text{Tr}_{g_j, \mathit{flat}, n} \circ h_{ij}^*
+$$
+for each $i$ where $g_j : C_j \to \Spec(k)$ is the structure
+morphism and $h_{ij} : C_j \to Z_i$ is the inclusion morphism
+(the coefficient $m_{ij}$ is zero if $C_j \not \subset Z_i$
+hence this formula makes sense). Then we see that
+$$
+\sum m_i \text{Tr}_{f_i, \mathit{flat}, n} \circ h_i^* =
+\sum m_i m_{ij} \text{Tr}_{g_j, \mathit{flat}, n} \circ h_{ij}^*
+\circ h_i^* =
+\sum_j (\sum_i m_im_{ij}) \text{Tr}_{g_j, \mathit{flat}, n} \circ h_j^* = 0
+$$
+as desired.
+
+\medskip\noindent
+Construction of $\text{Tr}'_{f, \alpha, n}$. We may choose a
+proper surjective morphism $g : Y' \to Y$ such that the pullback
+$g^*\alpha$ of $\alpha$ can be written as a sum of relative
+cycles associated to closed subschemes (by our definition
+of relative cycles in Relative Cycles, Section \ref{}).
+Thus we obtain a well defined arrow
+$\text{Tr}'_{f', \alpha, n} : g^{-1}R^{2d}f_!\mu_n^{\otimes d} \to
+g^{-1}\mathbf{Z}/n\mathbf{Z}$
+where $f'$ is the base change of $f$ by $g$. Over
+the scheme $Y' \times_Y Y'$ the two pullbacks of $\text{Tr}'_{f', \alpha, n}$
+agree by the result of the previous paragraph. Hence this map
+uniquely descends to a map $\text{Tr}'_{f, \alpha, n}$ over $Y$.
+
+\medskip\noindent
+The resulting maps do the correct thing after base change
+to the spectrum of any algebraically closed field and this
+allows the reader to verify properties (1), (2), and (3).
+\end{proof}
 
 
 
 
 
 
-\section{Construction of the trace map in general}
+
+
+\section{The trace map associated to a relative cycle}
 \label{section-construction-general}
 
 \noindent
@@ -7164,7 +7338,13 @@ Let $f : X \to Y$ be a separated morphism of finite presentation
 with $Y$ quasi-compact and quasi-separated. Let $r \geq 0$
 and $\alpha \in z(X/Y, r)$. If $\alpha$ is not equidimensional, then
 we use a descent argument to define the trace map
-$\text{Tr}_{f, \alpha, \Lambda} : Rf_!\Lambda(r)[2r] \to \Lambda$.
+$$
+\text{Tr}_{f, \alpha, n} :
+Rf_!\mu_n^{\otimes r}[2r]
+\longrightarrow
+\mathbf{Z}/n\mathbf{Z}
+$$
+for every integer $n$ invertible on $Y$.
 
 \medskip\noindent
 First we reduce to the case where $Y$ is Noetherian. Namely, by
