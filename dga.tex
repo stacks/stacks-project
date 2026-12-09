@@ -3133,7 +3133,7 @@ Homology, Definition \ref{homology-definition-associated-simple-complex}.
 Let $R$ be a ring. A {\it functor of differential graded categories over $R$}
 is a functor $F : \mathcal{A} \to \mathcal{B}$ where for all objects
 $x, y$ of $\mathcal{A}$ the map
-$F : \Hom_\mathcal{A}(x, y) \to \Hom_\mathcal{A}(F(x), F(y))$
+$F : \Hom_\mathcal{A}(x, y) \to \Hom_\mathcal{B}(F(x), F(y))$
 is a homomorphism of differential graded $R$-modules.
 \end{definition}
 
@@ -3425,9 +3425,9 @@ of differential graded categories by letting $E$ act on
 $\Hom_\mathcal{A}(x, y)$ via composition in $\mathcal{A}$.
 This functor induces functors
 $$
-\text{Comp}(\mathcal{A}) \to \text{Mod}_{(A, \text{d})}
+\text{Comp}(\mathcal{A}) \to \text{Mod}_{(E, \text{d})}
 \quad\text{and}\quad
-K(\mathcal{A}) \to K(\text{Mod}_{(A, \text{d})})
+K(\mathcal{A}) \to K(\text{Mod}_{(E, \text{d})})
 $$
 by an application of Lemma \ref{lemma-functorial}.
 \end{lemma}
@@ -5214,53 +5214,86 @@ X^\bullet
 \longmapsto
 \Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, X^\bullet)
 $$
-of Lemma \ref{lemma-construction}.
+of Lemma \ref{lemma-construction}. Since
+$\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, X^\bullet[1]) =
+\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, X^\bullet)[1]$
+as differential graded $E$-modules, Lemma \ref{lemma-functor-between-ABC}
+shows that we obtain an exact functor
+$$
+K(\mathcal{A}) \longrightarrow K(\text{Mod}_{(E, \text{d})})
+$$
+of triangulated categories. Recall from
+Example \ref{example-category-complexes} that for every complex $Y^\bullet$
+of $\mathcal{A}$ and $n \in \mathbf{Z}$ we have
+$$
+H^n(\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, Y^\bullet)) =
+\Hom_{K(\mathcal{A})}(K^\bullet, Y^\bullet[n]).
+$$
+Composing with the localization functor $K(\mathcal{A}) \to D(\mathcal{A})$
+we obtain canonical maps
+$$
+H^n(\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, Y^\bullet))
+\longrightarrow
+\Ext^n_\mathcal{A}(K^\bullet, Y^\bullet)
+$$
+functorial in $Y^\bullet$, see
+Derived Categories, Definition \ref{derived-definition-ext}.
 
 \begin{lemma}
 \label{lemma-existence-of-derived}
-In the situation above. If the right derived functor $R\Hom(K^\bullet, -)$
-of $\Hom(K^\bullet, -) : K(\mathcal{A}) \to D(\textit{Ab})$
-is everywhere defined on $D(\mathcal{A})$, then we obtain a canonical exact
-functor
+In the situation above, assume that for every object $X^\bullet$ of
+$K(\mathcal{A})$ there exists a quasi-isomorphism $X^\bullet \to Y^\bullet$
+such that
+$$
+H^n(\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, Y^\bullet))
+\longrightarrow
+\Ext^n_\mathcal{A}(K^\bullet, Y^\bullet)
+$$
+is an isomorphism for all $n \in \mathbf{Z}$\footnote{This holds for example if
+every complex has a quasi-isomorphism towards a K-injective complex, see
+Derived Categories, Lemma \ref{derived-lemma-K-injective}.}.
+Then the right derived functor
 $$
 R\Hom(K^\bullet, -) : D(\mathcal{A}) \longrightarrow D(E, \text{d})
 $$
-of triangulated categories which reduces to the usual one  on taking
-associated complexes of abelian groups.
+of $K(\mathcal{A}) \to K(\text{Mod}_{(E, \text{d})}) \to D(E, \text{d})$ is
+everywhere defined and we have canonical isomorphisms
+$H^n(R\Hom(K^\bullet, X^\bullet)) = \Ext^n_\mathcal{A}(K^\bullet, X^\bullet)$
+for all $X^\bullet$ in $D(\mathcal{A})$ and $n \in \mathbf{Z}$.
 \end{lemma}
 
 \begin{proof}
-Note that we have an associated functor
-$K(\mathcal{A}) \to K(\text{Mod}_{(E, \text{d})})$ by
-Lemma \ref{lemma-construction}.
-We claim this functor is an exact functor of triangulated categories.
-Namely, let $f : A^\bullet \to B^\bullet$ be a map of complexes
-of $\mathcal{A}$. Then a computation shows that
+Let $\mathcal{I} \subset \Ob(K(\mathcal{A}))$ be the collection of complexes
+$Y^\bullet$ satisfying the condition in the statement of the lemma.
+For any quasi-isomorphism $s : Y^\bullet \to Y'^\bullet$ with
+$Y^\bullet, Y'^\bullet \in \mathcal{I}$ and any $n \in \mathbf{Z}$, we have a
+commutative square
 $$
-\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, C(f)^\bullet)
-=
-C\left(
-\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, A^\bullet) \to
-\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, B^\bullet)
-\right)
+\xymatrix{
+H^n(\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, Y^\bullet)) \ar[r] \ar[d] &
+H^n(\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, Y'^\bullet)) \ar[d] \\
+\Ext^n_\mathcal{A}(K^\bullet, Y^\bullet) \ar[r] &
+\Ext^n_\mathcal{A}(K^\bullet, Y'^\bullet)
+}
 $$
-where the right hand side is the cone in $\text{Mod}_{(E, \text{d})}$
-defined earlier in this chapter.
-This shows that our functor is compatible with cones, hence with
-distinguished triangles. Let $X^\bullet$ be an object of $K(\mathcal{A})$.
-Consider the category of quasi-isomorphisms $s : X^\bullet \to Y^\bullet$.
-We are given that the functor
-$(s : X^\bullet \to Y^\bullet) \mapsto \Hom_\mathcal{A}(K^\bullet, Y^\bullet)$
-is essentially constant when viewed in $D(\textit{Ab})$.
-But since the forgetful functor $D(E, \text{d}) \to D(\textit{Ab})$
-is compatible with taking cohomology, the same thing is true in
-$D(E, \text{d})$. This proves the lemma.
+whose vertical arrows and bottom horizontal arrow are isomorphisms.
+Hence
+$$
+\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, Y^\bullet)
+\longrightarrow
+\Hom_{\text{Comp}^{dg}(\mathcal{A})}(K^\bullet, Y'^\bullet)
+$$
+is a quasi-isomorphism, and therefore an isomorphism in $D(E, \text{d})$.
+Thus the lemma follows from
+Derived Categories, Lemma \ref{derived-lemma-find-existence-computes}
+(note that every $Y^\bullet \in \mathcal{I}$ computes $R\Hom(K^\bullet, -)$,
+and similarly for the underlying functor into $D(\textit{Ab})$).
 \end{proof}
 
 \noindent
 {\bf Warning:} Although the lemma holds as stated and may be useful
-as stated, the differential algebra $E$ isn't the ``correct'' one unless
-$H^n(E) = \Ext^n_{D(\mathcal{A})}(K^\bullet, K^\bullet)$
+as stated, the differential graded algebra $E$ isn't the ``correct'' one unless
+$H^n(E) = \Ext^n_\mathcal{A}(K^\bullet, K^\bullet)$
 for all $n \in \mathbf{Z}$.
 
 
