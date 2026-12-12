@@ -2429,17 +2429,22 @@ For a polynomial algebra the biderivations are easy to describe.
 \begin{lemma}
 \label{lemma-polynomial-ring-unique}
 Let $P = A[S]$ be a polynomial ring over $A$. Let $M$ be a $(P, P)$-bimodule
-over $A$. Given $m_s \in M$ for $s \in S$, there exists a unique
-$A$-biderivation $\lambda : P \to M$ mapping $s$ to $m_s$ for $s \in S$.
+over $A$. Given $m_s \in M$ for $s \in S$ such that
+$s m_{s'} + m_s s' = s' m_s + m_{s'} s$ for all $s, s' \in S$, there exists a
+unique $A$-biderivation $\lambda : P \to M$ mapping $s$ to $m_s$ for $s \in S$.
 \end{lemma}
 
 \begin{proof}
-We set
+For a sequence $s_1, \ldots, s_t$ of elements of $S$ consider the element
 $$
-\lambda(s_1 \ldots s_t) =
-\sum s_1 \ldots s_{i - 1} m_{s_i} s_{i + 1} \ldots s_t
+\sum\nolimits_{i = 1}^t s_1 \ldots s_{i - 1} m_{s_i} s_{i + 1} \ldots s_t
 $$
-in $M$. Extending by $A$-linearity we obtain a biderivation.
+of $M$ (which is $0$ for $t = 0$). Using the hypothesis for $s = s_k$ and
+$s' = s_{k + 1}$ we see that this element does not change if we swap
+$s_k$ and $s_{k + 1}$. Hence we obtain a well-defined map from the set of
+monomials in $S$ to $M$ sending the monomial $s_1 \ldots s_t$ to the displayed
+sum. Extending by $A$-linearity we obtain a map $\lambda : P \to M$ which is
+an $A$-biderivation. Uniqueness is clear.
 \end{proof}
 
 \noindent
@@ -2468,30 +2473,74 @@ Choose an $A$-algebra map $\psi : P_0 \to P$ compatible with the
 given maps $P_0 \to B$ and $P \to B$.
 
 \medskip\noindent
+Set $\overline{F} = F/TrivRel$ and denote $\overline{e}_t \in \overline{F}$
+the image of the basis vector $e_t \in F$ corresponding to $t \in T$. Since
+$TrivRel \subset Rel = \Ker(F \to P)$, the map $F \to P$ sending $e_t$ to $f_t$
+induces a $P$-linear map $\pi : \overline{F} \to P$ with kernel $Rel/TrivRel$.
+For all $m, m' \in \overline{F}$ we have
+$$
+\pi(m) m' = \pi(m') m
+$$
+in $\overline{F}$, as by $P$-bilinearity it suffices to check this for
+$m = \overline{e}_t$ and $m' = \overline{e}_{t'}$, where
+$f_t \overline{e}_{t'} - f_{t'} \overline{e}_t = 0$ by definition of $TrivRel$.
+In particular, for $r \in Rel/TrivRel = \Ker(\pi)$ and $t \in T$ we have
+$f_t r = \pi(\overline{e}_t) r = \pi(r) \overline{e}_t = 0$, so $I$ annihilates
+$Rel/TrivRel$.
+
+\medskip\noindent
 Write $P_1 = A[S]$ for some set $S$. For $s \in S$ we may write
 $$
 \psi(d_0(s) - d_1(s)) = \sum p_{s, t} f_t
 $$
-for some $p_{s, t} \in P$. Think of $F = \bigoplus_{t \in T} P$
-as a $(P_1, P_1)$-bimodule via the maps $(\psi \circ d_0, \psi \circ d_1)$.
-By Lemma \ref{lemma-polynomial-ring-unique} we obtain a unique
-$A$-biderivation $\lambda : P_1 \to F$ mapping $s$ to the vector with
-coordinates $p_{s, t}$. By construction the composition
+for some $p_{s, t} \in P$ and set
+$m_s = \sum p_{s, t} \overline{e}_t \in \overline{F}$ so that
+$\pi(m_s) = \psi(d_0(s) - d_1(s))$. Think of $\overline{F}$ as a
+$(P_1, P_1)$-bimodule over $A$ via the maps $(\psi \circ d_0, \psi \circ d_1)$.
+For $s, s' \in S$ we have
 $$
-P_1 \longrightarrow F \longrightarrow P
+(s m_{s'} + m_s s') - (s' m_s + m_{s'} s) =
+\pi(m_s) m_{s'} - \pi(m_{s'}) m_s = 0
+$$
+in $\overline{F}$. By Lemma \ref{lemma-polynomial-ring-unique} we obtain a
+unique $A$-biderivation $\lambda : P_1 \to \overline{F}$ mapping $s$ to $m_s$
+for $s \in S$. By construction the composition
+$$
+\pi \circ \lambda : P_1 \longrightarrow \overline{F} \longrightarrow P
 $$
 sends $f \in P_1$ to $\psi(d_0(f) - d_1(f))$ because the map
 $f \mapsto \psi(d_0(f) - d_1(f))$ is an $A$-biderivation agreeing with
-the composition on generators.
+$\pi \circ \lambda$ on generators.
 
 \medskip\noindent
 For $g \in P_2$ we claim that $\lambda(d_0(g) - d_1(g) + d_2(g))$
-is an element of $Rel$. Namely, by the last remark of the previous
-paragraph the image of $\lambda(d_0(g) - d_1(g) + d_2(g))$ in $P$ is
+is an element of $Rel/TrivRel = \Ker(\pi) \subset \overline{F}$. Namely, by
+the last remark of the previous paragraph we have
 $$
+\pi(\lambda(d_0(g) - d_1(g) + d_2(g))) =
 \psi((d_0 - d_1)(d_0(g) - d_1(g) + d_2(g)))
 $$
-which is zero by Simplicial, Section \ref{simplicial-section-complexes}).
+which is zero by Simplicial, Section \ref{simplicial-section-complexes}.
+Moreover, the map $P_2 \to Rel/TrivRel$,
+$g \mapsto \lambda(d_0(g) - d_1(g) + d_2(g))$ is an $A$-derivation into
+$Rel/TrivRel$ viewed as a $P_2$-module via $P_2 \to B$. Indeed, by the
+simplicial identities we may set
+$a = \psi \circ d_0 \circ d_0 = \psi \circ d_0 \circ d_1$,
+$b = \psi \circ d_0 \circ d_2 = \psi \circ d_1 \circ d_0$, and
+$c = \psi \circ d_1 \circ d_1 = \psi \circ d_1 \circ d_2$. Then for
+$g, h \in P_2$ we have in $\overline{F}$
+$$
+\begin{matrix}
+\lambda((d_0 - d_1 + d_2)(gh)) & = &
+a(g)\lambda((d_0 - d_1 + d_2)(h)) + c(h)\lambda((d_0 - d_1 + d_2)(g)) \\
+& &
++\, (b(g) - a(g))\lambda(d_2(h)) + (b(h) - c(h))\lambda(d_0(g))
+\end{matrix}
+$$
+Since $b(g) - a(g) = -\pi(\lambda(d_0(g)))$ and
+$b(h) - c(h) = \pi(\lambda(d_2(h)))$, the second line is zero by the rule
+$\pi(m)m' = \pi(m')m$, and since $a$ and $c$ lift $P_2 \to B$ and $I$
+annihilates $Rel/TrivRel$, we obtain the Leibniz rule.
 
 \medskip\noindent
 The choice of $\psi$ determines a map
@@ -2501,7 +2550,8 @@ $$
 \longrightarrow
 \Omega_{P/A} \otimes B
 $$
-Composing $\lambda$ with the map $F \to F \otimes B$ gives a
+Since $TrivRel \subset I F$, we have $\overline{F} \otimes_P B = F \otimes_P B$.
+Composing $\lambda$ with the map $\overline{F} \to F \otimes B$ gives a
 usual $A$-derivation as the two $P_1$-module structures on
 $F \otimes B$ agree. Thus $\lambda$ determines a map
 $$
@@ -2510,15 +2560,15 @@ $$
 \longrightarrow
 F \otimes B
 $$
-Finally, We obtain a $B$-linear map
+Finally, the $A$-derivation $P_2 \to Rel/TrivRel$ constructed above determines
+a $B$-linear map
 $$
 q :
 \Omega_{P_2/A} \otimes B
 \longrightarrow
 Rel/TrivRel
 $$
-by mapping $\text{d}g$ to the class of $\lambda(d_0(g) - d_1(g) + d_2(g))$
-in the quotient.
+mapping $\text{d}g \otimes 1$ to $\lambda(d_0(g) - d_1(g) + d_2(g))$.
 
 \medskip\noindent
 The diagram
@@ -2593,14 +2643,13 @@ $$
 by our choice of the variables $v$ in
 Example \ref{example-resolution-length-two}.
 We may choose our map $\lambda$ above such that
-$\lambda(u_i) = 0$ and $\lambda(x_t) = - e_t$ where $e_t \in F$
-denotes the basis vector corresponding to $t \in T$.
-Hence the construction of our map $q$ above sends $\text{d}v_r$ to
+$\lambda(u_i) = 0$ and $\lambda(x_t) = - \overline{e}_t$.
+Hence the construction of our map $q$ above sends $-\text{d}v_r$ to
 $$
-\lambda(\sum s_0(h_{t', t} f_{t'}) x_t) =
-\sum\nolimits_t \left(\sum\nolimits_{t'} h_{t', t}f_{t'}\right) e_t
+-\lambda(\sum s_0(h_{t', t} f_{t'}) x_t) =
+\sum\nolimits_t \left(\sum\nolimits_{t'} h_{t', t}f_{t'}\right) \overline{e}_t
 $$
-matching the image of $\xi$ in $Rel \otimes B$ (the two minus signs
+matching the image of $\xi$ in $Rel/TrivRel$ (the two minus signs
 we found above cancel out). This agreement finishes the proof.
 \end{proof}
 
