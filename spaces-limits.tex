@@ -1908,6 +1908,58 @@ Hence the lemma follows from the more general
 Limits, Lemma \ref{limits-lemma-limit-dimension}.
 \end{proof}
 
+\begin{lemma}
+\label{lemma-limit-dimension}
+Let $S$ be a scheme. Let $I$ be a directed set.
+Let $(f_i : X_i \to Y_i)$ be an inverse system of morphisms of algebraic
+spaces over $S$ indexed by $I$. Assume
+\begin{enumerate}
+\item all the transition morphisms $Y_{i'} \to Y_i$ are affine,
+\item all the algebraic spaces $Y_i$ are quasi-compact and quasi-separated,
+\item the morphisms $f_i$ are of finite type, and
+\item the morphisms $X_{i'} \to X_i \times_{Y_i} Y_{i'}$ are closed
+immersions.
+\end{enumerate}
+Let $f : X = \lim_i X_i \to Y = \lim_i Y_i$ be the limit.
+Let $d \geq 0$.
+If $f$ has relative dimension $\leq d$, then for some $i$
+the morphism $f_i$ has relative dimension $\leq d$.
+\end{lemma}
+
+\begin{proof}
+Note that the transition morphisms $X_{i'} \to X_i$ are affine as
+compositions $X_{i'} \to X_i \times_{Y_i} Y_{i'} \to X_i$ of a closed
+immersion and a base change of $Y_{i'} \to Y_i$ (Morphisms of Spaces, Lemmas
+\ref{spaces-morphisms-lemma-closed-immersion-affine},
+\ref{spaces-morphisms-lemma-base-change-affine}, and
+\ref{spaces-morphisms-lemma-composition-affine}). Thus the limits
+$X = \lim_i X_i$ and $Y = \lim_i Y_i$ exist by
+Lemma \ref{lemma-directed-inverse-system-has-limit}.
+Choose an element $0 \in I$. Choose an affine scheme $V_0$ and a surjective
+\'etale morphism $V_0 \to Y_0$. Since $f_0$ is quasi-compact,
+$V_0 \times_{Y_0} X_0$ is quasi-compact and we can choose an affine scheme
+$U_0$ and a surjective \'etale morphism $U_0 \to V_0 \times_{Y_0} X_0$.
+For $i \geq 0$ set $V_i = V_0 \times_{Y_0} Y_i$ and
+$$
+U_i = U_0 \times_{X_0} X_i =
+U_0 \times_{(V_0 \times_{Y_0} X_0)} (V_i \times_{Y_i} X_i).
+$$
+Set $V = V_0 \times_{Y_0} Y = \lim_{i \geq 0} V_i$ and
+$U = U_0 \times_{X_0} X = \lim_{i \geq 0} U_i$.
+Note that $V_i, U_i, V, U$ are affine schemes, the morphisms
+$V_i \to Y_i$, $U_i \to V_i \times_{Y_i} X_i$, $V \to Y$, and
+$U \to V \times_Y X$ are surjective and \'etale, and for $i' \geq i \geq 0$
+the morphism $U_{i'} \to U_i \times_{V_i} V_{i'}$ is a closed immersion
+as the base change of $X_{i'} \to X_i \times_{Y_i} Y_{i'}$.
+Since $f_0$ is locally of finite type, $U_0 \to V_0$ is locally of finite
+type, hence of finite type as $U_0$ and $V_0$ are affine, and therefore
+$U_i \to V_i$ is of finite type for all $i \geq 0$.
+As in the proof of Lemma \ref{lemma-eventually-relative-dimension},
+$X_i \to Y_i$ (resp.\ $X \to Y$) has relative dimension $\leq d$ if and
+only if $U_i \to V_i$ (resp.\ $U \to V$) has relative dimension $\leq d$.
+Hence the lemma follows from Limits, Lemma \ref{limits-lemma-limit-dimension}.
+\end{proof}
+
 
 
 
@@ -5340,6 +5392,391 @@ is the base change of $(q_{i_9}, p_{i_9})$ by the morphism
 by the morphism $X^4_i \to X^4_{i_9}$ for all $i \geq i_9$.
 We conclude that $(q_i, p_i)$ is an isomorphism for all sufficiently
 large $i$ by Lemma \ref{lemma-descend-isomorphism}.
+\end{proof}
+
+\section{Base change in top degree}
+\label{section-top-degree}
+
+\noindent
+For a proper morphism and a finite type quasi-coherent module
+the base change map is an isomorphism in top degree.
+
+\begin{lemma}
+\label{lemma-top-cohomology-functor}
+Let $S$ be a scheme. Let $f : X \to Y$ be a morphism of algebraic spaces
+over $S$. Let $d \geq 0$. Assume
+\begin{enumerate}
+\item $X$ and $Y$ are quasi-compact and quasi-separated, and
+\item $R^if_*\mathcal{F} = 0$ for $i > d$ and
+every quasi-coherent $\mathcal{O}_X$-module $\mathcal{F}$.
+\end{enumerate}
+Then we have
+\begin{enumerate}
+\item[(a)] for any base change diagram
+$$
+\xymatrix{
+X' \ar[d]_{f'} \ar[r]_{g'} & X \ar[d]^f \\
+Y' \ar[r]^g & Y
+}
+$$
+of algebraic spaces over $S$ we have $R^if'_*\mathcal{F}' = 0$ for $i > d$
+and any quasi-coherent $\mathcal{O}_{X'}$-module $\mathcal{F}'$,
+\item[(b)]
+$R^df'_*(\mathcal{F}' \otimes_{\mathcal{O}_{X'}} (f')^*\mathcal{G}') =
+R^df'_*\mathcal{F}' \otimes_{\mathcal{O}_{Y'}} \mathcal{G}'$
+for any quasi-coherent $\mathcal{O}_{Y'}$-module $\mathcal{G}'$,
+\item[(c)] formation of $R^df'_*\mathcal{F}'$ commutes with arbitrary
+further base change (see proof for explanation).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Before giving the proofs, we explain the meaning of (c). Suppose
+we have an additional cartesian square
+$$
+\xymatrix{
+X'' \ar[d]_{f''} \ar[r]_{h'} &
+X' \ar[d]_{f'} \ar[r]_{g'} &
+X \ar[d]^f \\
+Y'' \ar[r]^h &
+Y' \ar[r]^g &
+Y
+}
+$$
+tacked onto our given diagram. If (a) holds, then there is a canonical
+map $\gamma : h^*R^df'_*\mathcal{F}' \to R^df''_*(h')^*\mathcal{F}'$.
+Namely, $\gamma$ is the map on degree $d$ cohomology sheaves
+induced by the composition
+$$
+Lh^*Rf'_*\mathcal{F}' \longrightarrow
+Rf''_*L(h')^*\mathcal{F}' \longrightarrow Rf''_*(h')^*\mathcal{F}'
+$$
+Here the first arrow is the base change map
+(Cohomology on Sites, Remark \ref{sites-cohomology-remark-base-change}) and
+the second arrow comes from the canonical map
+$L(h')^*\mathcal{F}' \to (h')^*\mathcal{F}'$.
+Similarly, since $Rf'_*\mathcal{F}'$ has no nonzero cohomology sheaves in
+degrees $> d$ by (a) we have
+$H^d(Lh^*Rf'_*\mathcal{F}') = h^*R^df'_*\mathcal{F}'$.
+The content of (c) is that $\gamma$ is an isomorphism.
+
+\medskip\noindent
+Having said this, we can check (a), (b), and (c) \'etale locally on $Y'$
+and $Y''$ (Properties of Spaces, Lemma
+\ref{spaces-properties-lemma-pushforward-etale-base-change-modules}).
+Suppose that $V$ is an affine scheme and $V \to Y$ is an \'etale morphism.
+Then we claim (1) and (2) hold for $f_V : V \times_Y X \to V$.
+Namely, (1) follows from Morphisms of Spaces, Lemma
+\ref{spaces-morphisms-lemma-quasi-compact-quasi-separated-permanence}.
+Moreover, $V \to Y$ is separated (Properties of Spaces, Lemma
+\ref{spaces-properties-lemma-separated-cover}) and quasi-compact
+(Morphisms of Spaces, Lemma
+\ref{spaces-morphisms-lemma-quasi-compact-quasi-separated-permanence}),
+so its base change $p : V \times_Y X \to X$ is separated, quasi-compact,
+and \'etale (Morphisms of Spaces, Lemmas
+\ref{spaces-morphisms-lemma-base-change-separated},
+\ref{spaces-morphisms-lemma-base-change-quasi-compact}, and
+\ref{spaces-morphisms-lemma-base-change-etale}). By
+Morphisms of Spaces, Lemma
+\ref{spaces-morphisms-lemma-separated-etale-direct-summand}
+any quasi-coherent module $\mathcal{G}$ on $V \times_Y X$ is a direct
+summand of $p^*p_*\mathcal{G}$ with $p_*\mathcal{G}$ quasi-coherent on $X$.
+Since $R^if_{V, *}(p^*p_*\mathcal{G}) = (R^if_*p_*\mathcal{G})|_V$, which
+is zero for $i > d$ by assumption (2) and Properties of Spaces, Lemma
+\ref{spaces-properties-lemma-pushforward-etale-base-change-modules}, we
+conclude that $R^if_{V, *}\mathcal{G} = 0$ for $i > d$, proving (2) for
+$f_V$. Thus we may also work \'etale locally on $Y$. In other words, we
+may assume $Y''$, $Y'$, and $Y$ are affine schemes.
+
+\medskip\noindent
+Proof of (a) when $Y'$ and $Y$ are affine. In this case the morphisms
+$g$ and $g'$ are affine (Morphisms of Spaces, Lemma
+\ref{spaces-morphisms-lemma-base-change-affine}). Since
+$R^if'_*\mathcal{F}'$ is quasi-coherent on the affine scheme $Y'$
+(Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-higher-direct-image})
+it suffices to show that $H^0(Y', R^if'_*\mathcal{F}') = 0$ for $i > d$.
+By Cohomology of Spaces, Lemmas
+\ref{spaces-cohomology-lemma-quasi-coherence-higher-direct-images-application}
+and \ref{spaces-cohomology-lemma-relative-affine-cohomology} we have
+$$
+H^0(Y', R^if'_*\mathcal{F}') =
+H^i(X', \mathcal{F}') =
+H^i(X, g'_*\mathcal{F}') =
+H^0(Y, R^if_*g'_*\mathcal{F}')
+$$
+which is zero for $i > d$ by assumption (2) as $g'_*\mathcal{F}'$ is
+quasi-coherent (Morphisms of Spaces, Lemma
+\ref{spaces-morphisms-lemma-pushforward}).
+
+\medskip\noindent
+Proof of (b) when $Y' = \Spec(R')$ is affine. By part (a) and
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-quasi-coherence-higher-direct-images-application}
+we have $H^{d + 1}(X', \mathcal{F}') = 0$
+for any quasi-coherent $\mathcal{O}_{X'}$-module $\mathcal{F}'$.
+Consider the functor $F$ on $R'$-modules defined by the rule
+$$
+F(M) = H^d(X', \mathcal{F}' \otimes_{\mathcal{O}_{X'}} (f')^*\widetilde{M})
+$$
+By Cohomology of Spaces, Lemma \ref{spaces-cohomology-lemma-colimits}
+this functor commutes with direct sums (this is where we use that
+$X$ and hence $X'$ is quasi-compact and quasi-separated).
+On the other hand, if $M_1 \to M_2 \to M_3 \to 0$ is an exact sequence,
+then
+$$
+\mathcal{F}' \otimes_{\mathcal{O}_{X'}} (f')^*\widetilde{M}_1 \to
+\mathcal{F}' \otimes_{\mathcal{O}_{X'}} (f')^*\widetilde{M}_2 \to
+\mathcal{F}' \otimes_{\mathcal{O}_{X'}} (f')^*\widetilde{M}_3 \to 0
+$$
+is an exact sequence of quasi-coherent modules on $X'$
+and by the vanishing of higher cohomology given above we get an exact sequence
+$$
+F(M_1) \to F(M_2) \to F(M_3) \to 0
+$$
+In other words, $F$ is right exact. Any right exact $R'$-linear functor
+$F : \text{Mod}_{R'} \to \text{Mod}_{R'}$
+which commutes with direct sums is given by tensoring with an $R'$-module
+(omitted; left as exercise for the reader).
+Thus we obtain $F(M) = H^d(X', \mathcal{F}') \otimes_{R'} M$.
+Since $R^d(f')_*\mathcal{F}'$ and
+$R^d(f')_*(\mathcal{F}' \otimes_{\mathcal{O}_{X'}} (f')^*\widetilde{M})$
+are quasi-coherent (Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-higher-direct-image}),
+the fact that $F(M) = H^d(X', \mathcal{F}') \otimes_{R'} M$
+translates into the statement given in (b).
+
+\medskip\noindent
+Proof of (c) when $Y'' \to Y' \to Y$ are morphisms of affine schemes.
+Say $Y'' = \Spec(R'')$ and $Y' = \Spec(R')$.
+Then we see that $R^df''_*(h')^*\mathcal{F}'$
+is the quasi-coherent module on $Y''$ associated to the $R''$-module
+$H^d(X'', (h')^*\mathcal{F}')$. Now $h' : X'' \to X'$ is affine
+hence $H^d(X'', (h')^*\mathcal{F}') = H^d(X', h'_*(h')^*\mathcal{F}')$
+by the already used
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-relative-affine-cohomology}.
+We have
+$$
+h'_*(h')^*\mathcal{F}' =
+\mathcal{F}' \otimes_{\mathcal{O}_{X'}} (f')^*\widetilde{R''}
+$$
+as the reader sees by checking \'etale locally on $X'$. Thus
+$H^d(X'', (h')^*\mathcal{F}') = H^d(X', \mathcal{F}') \otimes_{R'} R''$
+by part (b) applied to $f'$ and the proof is complete.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-higher-direct-images-zero-above-dimension-fibre}
+Let $S$ be a scheme. Let $f : X \to Y$ be a morphism of algebraic spaces
+over $S$. Let $\overline{y}$ be a geometric point of $Y$. Let $d \geq 0$.
+Assume $f$ is proper and $\dim(X_{\overline{y}}) \leq d$.
+Then
+\begin{enumerate}
+\item for $\mathcal{F} \in \QCoh(\mathcal{O}_X)$
+we have $(R^if_*\mathcal{F})_{\overline{y}} = 0$ for all $i > d$,
+\item there is an affine \'etale neighbourhood
+$(V, \overline{v}) \to (Y, \overline{y})$ such that
+$V \times_Y X \to V$ and $d$ satisfy the assumptions and conclusions of
+Lemma \ref{lemma-top-cohomology-functor}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose an affine \'etale neighbourhood
+$(V, \overline{v}) \to (Y, \overline{y})$.
+Since formation of higher direct images commutes with \'etale localization
+on the base (Properties of Spaces, Lemma
+\ref{spaces-properties-lemma-pushforward-etale-base-change-modules}), we may
+replace $(Y, \overline{y})$ by $(V, \overline{v})$ and assume $Y$ is an affine
+scheme. Let $y \in Y$ be the point under $\overline{y}$. Since
+$\dim(X_{\overline{y}}) \leq d$, the relative dimension of $f$ at $x$ is
+$\leq d$ for every $x \in |X|$ mapping to $y$, see
+Morphisms of Spaces, Lemma
+\ref{spaces-morphisms-lemma-dimension-fibre-after-base-change}.
+By Morphisms of Spaces, Lemma
+\ref{spaces-morphisms-lemma-openness-bounded-dimension-fibres}
+and the fact that $f$ is closed, we can find an affine open neighbourhood
+$V \subset Y$ of $y$ such that $V \times_Y X \to V$ has relative dimension
+$\leq d$ (Morphisms of Spaces, Definition
+\ref{spaces-morphisms-definition-relative-dimension}). Thus we may assume
+$X \to Y$ is a proper morphism of relative dimension $\leq d$ with $Y$ affine.
+We will show that $X \to Y$ and $d$ satisfy the assumptions of
+Lemma \ref{lemma-top-cohomology-functor}, which proves (2) and immediately
+implies (1).
+
+\medskip\noindent
+By Lemma \ref{lemma-proper-limit-of-proper-finite-presentation}
+we can write $X = \lim X_i$ as a directed limit with $X_i \to Y$ proper
+and of finite presentation and such that both $X \to X_i$
+and transition morphisms are closed immersions.
+For some $i$ we have that $X_i \to Y$ has relative dimension $\leq d$,
+see Lemma \ref{lemma-limit-dimension}. Since closed immersions are affine
+(Morphisms of Spaces, Lemma
+\ref{spaces-morphisms-lemma-closed-immersion-affine}),
+for a quasi-coherent $\mathcal{O}_X$-module $\mathcal{F}$ we have
+$R^pf_*\mathcal{F} = R^pf_{i, *}(X \to X_i)_*\mathcal{F}$ by
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-affine-vanishing-higher-direct-images}
+and Leray (Cohomology on Sites, Lemma
+\ref{sites-cohomology-lemma-relative-Leray}).
+Thus we may replace $X$ by $X_i$ and
+reduce to the case discussed in the next paragraph.
+
+\medskip\noindent
+Assume $Y$ is affine and $f : X \to Y$ is proper and of finite presentation
+of relative dimension $\leq d$. It suffices to show that
+$H^p(X, \mathcal{F}) = 0$ for $p > d$. Namely, by
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-quasi-coherence-higher-direct-images-application}
+we have $H^p(X, \mathcal{F}) = H^0(Y, R^pf_*\mathcal{F})$.
+On the other hand, $R^pf_*\mathcal{F}$ is quasi-coherent on $Y$
+by Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-higher-direct-image},
+hence vanishing of global sections implies vanishing.
+Write $Y = \lim_{i \in I} Y_i$ as a directed limit of affine schemes
+with $Y_i$ the spectrum of a Noetherian ring
+(for example a finite type $\mathbf{Z}$-algebra).
+We can choose an element $0 \in I$ and a morphism $X_0 \to Y_0$
+of finite presentation such that $X \cong Y \times_{Y_0} X_0$, see
+Lemma \ref{lemma-descend-finite-presentation}.
+After increasing $0$ we may assume $X_0 \to Y_0$ is proper
+(Lemma \ref{lemma-eventually-proper})
+and has relative dimension $\leq d$
+(Lemma \ref{lemma-eventually-relative-dimension}).
+Since $X \to X_0$ is affine, we find that
+$H^p(X, \mathcal{F}) = H^p(X_0, (X \to X_0)_*\mathcal{F})$ by
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-relative-affine-cohomology}.
+This reduces us to the case discussed in the next paragraph.
+
+\medskip\noindent
+Assume $Y$ is affine Noetherian and $f : X \to Y$ is proper
+of relative dimension $\leq d$. Then $X$ is a Noetherian algebraic space by
+Morphisms of Spaces, Lemmas
+\ref{spaces-morphisms-lemma-noetherian-finite-type-finite-presentation} and
+\ref{spaces-morphisms-lemma-finite-presentation-noetherian}.
+In this case we can write $\mathcal{F} = \colim \mathcal{F}_i$
+as a filtered colimit of coherent $\mathcal{O}_X$-modules, see
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-directed-colimit-coherent}.
+Then $H^p(X, \mathcal{F}) = \colim H^p(X, \mathcal{F}_i)$ by
+Cohomology of Spaces, Lemma \ref{spaces-cohomology-lemma-colimits}.
+Thus we may assume $\mathcal{F}$ is coherent.
+In this case we see that $(R^pf_*\mathcal{F})_{\overline{y}} = 0$ for
+all geometric points $\overline{y}$ of $Y$: if $X_{\overline{y}} = \emptyset$
+this is clear because $f(|X|) \subset |Y|$ is closed, and otherwise
+$0 \leq \dim(X_{\overline{y}}) \leq d$ and this follows from
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-higher-direct-images-zero-above-dimension-fibre}.
+Thus $R^pf_*\mathcal{F} = 0$ (Properties of Spaces, Theorem
+\ref{spaces-properties-theorem-exactness-stalks}) and therefore
+$H^p(X, \mathcal{F}) = 0$ (see above) and we win.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-proper-top-cohomology-finite-type}
+Let $S$ be a scheme. Let $f : X \to Y$ be a morphism of algebraic spaces
+over $S$. Let $d \geq 0$. Let $\mathcal{F}$ be an $\mathcal{O}_X$-module.
+Assume
+\begin{enumerate}
+\item $f$ is a proper morphism of relative dimension $\leq d$,
+\item $\mathcal{F}$ is a quasi-coherent $\mathcal{O}_X$-module of finite type.
+\end{enumerate}
+Then $R^df_*\mathcal{F}$ is a quasi-coherent $\mathcal{O}_Y$-module
+of finite type.
+\end{lemma}
+
+\begin{proof}
+The module $R^df_*\mathcal{F}$ is quasi-coherent by
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-higher-direct-image}.
+The question is \'etale local on $Y$ (Properties of Spaces, Lemma
+\ref{spaces-properties-lemma-pushforward-etale-base-change-modules} and
+Section \ref{spaces-properties-section-properties-modules}) hence we may
+assume $Y$ is affine. Say $Y = \Spec(R)$. Then it suffices to prove that
+$H^d(X, \mathcal{F})$ is a finite $R$-module.
+
+\medskip\noindent
+By Lemma \ref{lemma-proper-limit-of-proper-finite-presentation}
+we can write $X = \lim X_i$ as a directed limit with $X_i \to Y$ proper
+and of finite presentation and such that both $X \to X_i$
+and transition morphisms are closed immersions.
+For some $i$ we have that $X_i \to Y$ has relative dimension $\leq d$,
+see Lemma \ref{lemma-limit-dimension}. Note that
+$(X \to X_i)_*\mathcal{F}$ is a finite type quasi-coherent
+$\mathcal{O}_{X_i}$-module and we have
+$R^pf_*\mathcal{F} = R^pf_{i, *}(X \to X_i)_*\mathcal{F}$ by
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-affine-vanishing-higher-direct-images}
+and Leray (Cohomology on Sites, Lemma
+\ref{sites-cohomology-lemma-relative-Leray}).
+Thus we may replace $X$ by $X_i$ and
+reduce to the case discussed in the next paragraph.
+
+\medskip\noindent
+Assume $Y$ is affine and $f : X \to Y$ is proper and of finite presentation
+of relative dimension $\leq d$.
+We can write $\mathcal{F}$ as a quotient of a finitely presented
+$\mathcal{O}_X$-module $\mathcal{F}'$, see the proof of
+Lemma \ref{lemma-finite-directed-colimit-surjective-maps}.
+The map $H^d(X, \mathcal{F}') \to H^d(X, \mathcal{F})$ is
+surjective, as we have $H^{d + 1}(X, \Ker(\mathcal{F}' \to \mathcal{F})) = 0$
+by the vanishing of higher cohomology seen in
+Lemma \ref{lemma-higher-direct-images-zero-above-dimension-fibre}
+(or its proof). Thus we reduce to the case discussed in the next paragraph.
+
+\medskip\noindent
+Assume $Y = \Spec(R)$ is affine and $f : X \to Y$
+is proper and of finite presentation of relative dimension $\leq d$
+and $\mathcal{F}$ is an $\mathcal{O}_X$-module of finite presentation.
+Write $Y = \lim_{i \in I} Y_i$ as a directed limit of affine schemes
+with $Y_i = \Spec(R_i)$ the spectrum of a Noetherian ring
+(for example a finite type $\mathbf{Z}$-algebra).
+We can choose an element $0 \in I$ and a morphism $X_0 \to Y_0$
+of finite presentation such that $X \cong Y \times_{Y_0} X_0$, see
+Lemma \ref{lemma-descend-finite-presentation}.
+After increasing $0$ we may assume $X_0 \to Y_0$ is proper
+(Lemma \ref{lemma-eventually-proper})
+and has relative dimension $\leq d$
+(Lemma \ref{lemma-eventually-relative-dimension}).
+After increasing $0$ we can assume there is a finitely presented
+$\mathcal{O}_{X_0}$-module $\mathcal{F}_0$ which pulls
+back to $\mathcal{F}$, see
+Lemma \ref{lemma-descend-modules-finite-presentation}; note that
+$\mathcal{F}_0$ is coherent by Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-coherent-Noetherian}.
+By Lemmas \ref{lemma-higher-direct-images-zero-above-dimension-fibre} and
+\ref{lemma-top-cohomology-functor}
+we have
+$$
+H^d(X, \mathcal{F}) = H^d(X_0, \mathcal{F}_0) \otimes_{R_0} R
+$$
+This finishes the proof because $R^df_{0, *}\mathcal{F}_0$ is coherent by
+Cohomology of Spaces, Lemma
+\ref{spaces-cohomology-lemma-proper-pushforward-coherent}, so
+$H^d(X_0, \mathcal{F}_0)$ is a finite $R_0$-module.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-proper-top-cohomology-finite-presentation}
+Let $S$ be a scheme. Let $f : X \to Y$ be a morphism of algebraic spaces
+over $S$. Let $d \geq 0$. Let $\mathcal{F}$ be an $\mathcal{O}_X$-module.
+Assume
+\begin{enumerate}
+\item $f$ is a proper morphism of finite presentation
+of relative dimension $\leq d$,
+\item $\mathcal{F}$ is an $\mathcal{O}_X$-module of finite presentation.
+\end{enumerate}
+Then $R^df_*\mathcal{F}$ is an $\mathcal{O}_Y$-module
+of finite presentation.
+\end{lemma}
+
+\begin{proof}
+The proof is the same as the proof of
+Lemma \ref{lemma-proper-top-cohomology-finite-type}
+except that the second and third paragraphs can be skipped.
+We omit the details.
 \end{proof}
 
 
