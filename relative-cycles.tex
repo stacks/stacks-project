@@ -2643,10 +2643,11 @@ If we ever need this, we will carefully state and prove this here.
 \label{section-compose-families}
 
 \noindent
-Let $X \to Y \to S$ be morphisms of schemes, both locally of finite type.
+Let $f : X \to Y$ and $Y \to S$ be morphisms of schemes, both locally of
+finite type.
 Let $r, e \geq 0$. Let $\alpha$ be a family of $r$-cycles
 on fibres of $X/Y$ and let $\beta$ be a family of $e$-cycles on
-fibres of $Y/S$. Then we obtain a family of 
+fibres of $Y/S$. Then we obtain a family
 of $(r + e)$-cycles $\alpha \circ \beta$ on the fibres of $X/S$
 by setting
 $$
@@ -2661,8 +2662,8 @@ we use $s = \Spec(\kappa(s))$ as the base scheme with $\delta(s) = 0$.}.
 \begin{lemma}
 \label{lemma-construction-bilinear}
 The construction above is bilinear, i.e., we have
-$(\alpha_1 + \alpha_2) \circ \beta \alpha_1 \circ \beta +
-\alpha_1 \circ \beta$ and $\alpha \circ (\beta_1 + \beta_2) =
+$(\alpha_1 + \alpha_2) \circ \beta = \alpha_1 \circ \beta +
+\alpha_2 \circ \beta$ and $\alpha \circ (\beta_1 + \beta_2) =
 \alpha \circ \beta_1 + \alpha \circ \beta_2$.
 \end{lemma}
 
@@ -2755,7 +2756,7 @@ then $\alpha \circ \beta = [Z \times_Y W/X/S]_{r + e}$.
 
 \begin{proof}
 This is a special case of Lemma \ref{lemma-construction-coherent}
-if we take $\mathcal{F} = \mathcal{O}_Z$ and $\mathcal{F} = \mathcal{O}_W$.
+if we take $\mathcal{F} = \mathcal{O}_Z$ and $\mathcal{G} = \mathcal{O}_W$.
 \end{proof}
 
 \begin{lemma}
@@ -2900,18 +2901,17 @@ $g : Y' \to Y$ such that $g^*\alpha$ is in the image of
 (\ref{equation-cycle-classes}).
 
 \medskip\noindent
-Since the family of morphisms $g_\eta : Y'_\eta \to Y_\eta$
-is completely decomposed, we can find $\beta'_\eta \in Z_e(Y'_\eta)$ such that
-$\beta_\eta = \sum g_{\eta, *}\beta'_\eta$, see
+Since $g_\eta : Y'_\eta \to Y_\eta$ is an envelope, we can find
+$\beta'_\eta \in Z_e(Y'_\eta)$ such that
+$\beta_\eta = g_{\eta, *}\beta'_\eta$, see
 Chow Homology, Lemma \ref{chow-lemma-envelope}.
 Set $\beta'_0 = sp_{Y'/S}(\beta'_\eta)$ so that
 $\beta' = (\beta'_\eta, \beta'_0)$ is a relative $e$-cycle on $Y'/S$. Then
 $g_*\beta'$ and $\beta$ are relative $e$-cycles
 on $Y/S$ (Lemma \ref{lemma-relative-cycle-functoriality})
 which have the same value at $\eta$ and hence are equal
-(Lemma \ref{lemma-uniqueness-extension}). By linearity
-(Lemma \ref{lemma-construction-bilinear})
-it suffices to show that $\alpha \circ g_*\beta'$
+(Lemma \ref{lemma-uniqueness-extension}). Thus it suffices to show
+that $\alpha \circ g_*\beta'$
 is a relative $(r + e)$-cycle.
 
 \medskip\noindent
@@ -2924,22 +2924,22 @@ is a relative $(r + e)$-cycle. Using Lemma \ref{lemma-get-cycles-dvr}
 and bilinearity this reduces us to the case discussed in the next paragraph.
 
 \medskip\noindent
-Assume $\alpha = [Z/X/Y]_r$ and $\beta = [W/Y/S]$
+Assume $\alpha = [Z/X/Y]_r$ and $\beta = [W/Y/S]_e$
 where $Z \subset X$ is a closed subscheme flat and of relative
 dimension $\leq r$ over $Y$ and $W \subset Y$ is a closed
 subscheme flat and of relative dimension $\leq e$ over $S$.
 By Lemma \ref{lemma-construction-closed} we see that
 $$
-\alpha \circ \beta = [Z \times_X W/X/S]_{r + e}
+\alpha \circ \beta = [Z \times_Y W/X/S]_{r + e}
 $$
-and $Z \times_X W \subset X$ is a closed subscheme flat over $S$
+and $Z \times_Y W \subset X$ is a closed subscheme flat over $S$
 of relative dimension $\leq r + e$. This is a relative $(r + e)$-cycle by
 Lemma \ref{lemma-family-associated-closed-specialization}.
 \end{proof}
 
 \begin{lemma}
 \label{lemma-composition-fundamental-cycles}
-Let $f : X \to Y$ and $g : Y \to S$ be a morphisms of schemes.
+Let $f : X \to Y$ and $g : Y \to S$ be morphisms of schemes.
 Assume $S$ locally Noetherian, $g$ locally of finite type and
 flat of relative dimension $e \ge 0$, and $f$ locally of finite type
 and flat of relative dimension $r \geq 0$. Then
@@ -3527,6 +3527,47 @@ Lemma \ref{lemma-descend-through-limit-general}.
 Thus $w_\alpha$ is the pullback of $w_{\alpha_i}$ which is a weighting
 by Lemma \ref{lemma-weightings} (1). We conclude by More on Morphisms,
 Lemma \ref{more-morphisms-lemma-weighting-base-change}.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-composition-relative-cycles-general}
+Let $S$ be a quasi-compact and quasi-separated scheme.
+Let $X \to Y \to S$ be morphisms of finite presentation.
+Let $r, e \geq 0$, $\alpha \in z(X/Y, r)$, and $\beta \in z(Y/S, e)$.
+Then $\alpha \circ \beta \in z(X/S, r + e)$.
+If $\alpha$ and $\beta$ are equidimensional, then so is
+$\alpha \circ \beta$.
+\end{lemma}
+
+\begin{proof}
+Write $S = \lim S_i$ as a directed limit with affine transition
+morphisms and $S_i$ of finite type over $\mathbf{Z}$, see Limits,
+Proposition \ref{limits-proposition-approximate}.
+For some $i$ we can find morphisms $X_i \to Y_i \to S_i$ of finite
+presentation whose base change to $S$ is $X \to Y \to S$, see
+Limits, Lemma \ref{limits-lemma-descend-finite-presentation}.
+Applying Lemma \ref{lemma-descend-through-limit-general} to
+$Y = \lim Y_i$ and $S = \lim S_i$, after increasing $i$ we may
+assume $\alpha$ and $\beta$ are the pullbacks of
+$\alpha_i \in z(X_i/Y_i, r)$ and $\beta_i \in z(Y_i/S_i, e)$.
+By Lemma \ref{lemma-well-defined} we have
+$\alpha_i \circ \beta_i \in z(X_i/S_i, r + e)$.
+This proves the first assertion as $\alpha \circ \beta$ is the
+pullback of $\alpha_i \circ \beta_i$ by
+Lemma \ref{lemma-construction-base-change}.
+
+\medskip\noindent
+Assume $\alpha$ and $\beta$ are equidimensional.
+Let $Z \subset X$ and $W \subset Y$ be the closures of their supports
+with the reduced induced scheme structures.
+By Lemma \ref{lemma-construction-opens} applied to the complements
+of $Z$ and $W$ in turn, we see that $\alpha \circ \beta$ is supported
+on $Z \times_Y W$. Since the fibres of $Z \to Y$ and $W \to S$
+have dimensions $\leq r$ and $\leq e$ respectively, the fibres of
+$Z \times_Y W \to S$ have dimension $\leq r + e$, see Morphisms,
+Lemmas \ref{morphisms-lemma-base-change-relative-dimension-d} and
+\ref{morphisms-lemma-composition-relative-dimension-d}.
+We conclude by Lemma \ref{lemma-equidimensional-general}.
 \end{proof}
 
 \begin{remark}
